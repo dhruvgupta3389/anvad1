@@ -30,7 +30,7 @@ export async function GET() {
     const transformedCollections = collections.map(collection => ({
       id: collection.id,
       updated_at: collection.updated_at || new Date().toISOString(),
-      body_html: collection.description ? `<p>${collection.description}</p>` : '',
+      body_html: collection.description || '',
       handle: collection.slug || '',
       image: {
         src: collection.image || ''
